@@ -9,18 +9,20 @@ import {
 } from '../src'
 import {CHAIN_ID, SPONSOR_URL, CHAIN_URL, PAYMASTER_URL, PRIVATE_KEY, TOKEN_CONTRACT_ADDRESS, PRIVATE_POLICY_UUID} from './env'
 import {ethers} from 'ethers'
+import {SafeJsonRpcProvider} from '../src/rpc-provider'
+import {loadTestWallet} from './wallet'
 
 
 export const sponsorClient = new SponsorClient(SPONSOR_URL)
 
 // Provider for assembling the transaction (e.g., testnet)
-export const assemblyProvider = new ethers.JsonRpcProvider(CHAIN_URL)
+export const assemblyProvider = new SafeJsonRpcProvider(CHAIN_URL)
 
 // Provider for sending the transaction (e.g., could be a different network or provider)
 export const paymasterClient = PaymasterClient.new(PAYMASTER_URL)
 export const privatePaymasterClient = PaymasterClient.newPrivatePaymaster(SPONSOR_URL, PRIVATE_POLICY_UUID)
 
-export const wallet = new ethers.Wallet(PRIVATE_KEY, assemblyProvider)
+export const wallet = loadTestWallet(PRIVATE_KEY, assemblyProvider)
 // ERC20 token ABI (only including the transfer function)
 export const tokenAbi = [
   'function transfer(address,uint256) returns (bool)',

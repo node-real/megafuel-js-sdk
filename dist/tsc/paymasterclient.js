@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PaymasterClient = exports.GaslessTransactionStatus = void 0;
 const tslib_1 = require("tslib");
-const ethers_1 = require("ethers");
+const rpc_provider_1 = require("./rpc-provider");
 var GaslessTransactionStatus;
 (function (GaslessTransactionStatus) {
     GaslessTransactionStatus[GaslessTransactionStatus["New"] = 0] = "New";
@@ -11,7 +11,7 @@ var GaslessTransactionStatus;
     GaslessTransactionStatus[GaslessTransactionStatus["Failed"] = 3] = "Failed";
     GaslessTransactionStatus[GaslessTransactionStatus["Invalid"] = 4] = "Invalid";
 })(GaslessTransactionStatus = exports.GaslessTransactionStatus || (exports.GaslessTransactionStatus = {}));
-class PaymasterClient extends ethers_1.ethers.JsonRpcProvider {
+class PaymasterClient extends rpc_provider_1.SafeJsonRpcProvider {
     constructor(url, network, options, privatePolicyUUID) {
         super(url, network, options);
         this.privatePolicyUUID = privatePolicyUUID;
@@ -35,7 +35,7 @@ class PaymasterClient extends ethers_1.ethers.JsonRpcProvider {
             if (policyUUID) {
                 const newConnection = this._getConnection();
                 newConnection.setHeader("X-MegaFuel-Policy-Uuid", policyUUID);
-                const provider = new ethers_1.ethers.JsonRpcProvider(newConnection, this._network, {
+                const provider = new rpc_provider_1.SafeJsonRpcProvider(newConnection, this._network, {
                     staticNetwork: this._network,
                     batchMaxCount: this.batchMaxCount,
                     polling: this.polling
@@ -56,7 +56,7 @@ class PaymasterClient extends ethers_1.ethers.JsonRpcProvider {
                 if (policyUUID) {
                     newConnection.setHeader("X-MegaFuel-Policy-Uuid", policyUUID);
                 }
-                const provider = new ethers_1.ethers.JsonRpcProvider(newConnection, this._network, {
+                const provider = new rpc_provider_1.SafeJsonRpcProvider(newConnection, this._network, {
                     staticNetwork: this._network,
                     batchMaxCount: this.batchMaxCount,
                     polling: this.polling

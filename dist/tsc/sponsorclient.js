@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SponsorClient = exports.WhitelistType = void 0;
 const tslib_1 = require("tslib");
-const ethers_1 = require("ethers");
+const rpc_provider_1 = require("./rpc-provider");
 var WhitelistType;
 (function (WhitelistType) {
     WhitelistType["FromAccountWhitelist"] = "FromAccountWhitelist";
@@ -10,7 +10,7 @@ var WhitelistType;
     WhitelistType["ContractMethodSigWhitelist"] = "ContractMethodSigWhitelist";
     WhitelistType["BEP20ReceiverWhiteList"] = "BEP20ReceiverWhiteList";
 })(WhitelistType = exports.WhitelistType || (exports.WhitelistType = {}));
-class SponsorClient extends ethers_1.ethers.JsonRpcProvider {
+class SponsorClient extends rpc_provider_1.SafeJsonRpcProvider {
     constructor(url, network, options) {
         super(url, network, { batchMaxCount: 1 });
     }

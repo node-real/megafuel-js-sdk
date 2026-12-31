@@ -6,11 +6,14 @@ dotenv.config({
 
 // testnet env
 export const OPEN_PLATFORM_PRIVATE_KEY = process.env.OPEN_PLATFORM_PRIVATE_KEY
+if (!OPEN_PLATFORM_PRIVATE_KEY || !/^[A-Za-z0-9_-]+$/.test(OPEN_PLATFORM_PRIVATE_KEY)) {
+  throw new Error('OPEN_PLATFORM_PRIVATE_KEY is missing or invalid')
+}
 export const SPONSOR_URL = `https://open-platform-ap.nodereal.io/${OPEN_PLATFORM_PRIVATE_KEY}/megafuel-testnet/97`
 export const CHAIN_ID = '97'
 export const CHAIN_URL = `https://bsc-testnet.nodereal.io/v1/${OPEN_PLATFORM_PRIVATE_KEY}`
 export const PAYMASTER_URL = 'https://bsc-megafuel-testnet.nodereal.io/97'
-export const PRIVATE_KEY = process.env.PRIVATE_KEY as string
+export const PRIVATE_KEY = process.env.PRIVATE_KEY
 export const POLICY_UUID = '72191372-5550-4cf6-956e-b70d1e4786cf'
 export const ACCOUNT_ADDRESS = '0xF9A8db17431DD8563747D6FC770297E438Aa12eB'
 export const CONTRACT_METHOD = '0xa9059cbb'

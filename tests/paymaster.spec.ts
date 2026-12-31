@@ -62,8 +62,8 @@ describe('paymasterQuery', () => {
         const tx = await paymasterClient.sendRawTransaction(signedTx)
         TX_HASH = tx
         console.log('Transaction hash received:', TX_HASH)
-      } catch (error) {
-        console.error('Transaction failed:', error)
+      } catch {
+        throw new Error('Failed to submit the test transaction')
       }
     }, 100000) // Extends the default timeout as this test involves network calls
   })
@@ -139,8 +139,8 @@ describe('paymasterQuery', () => {
           const tx = await privatePaymasterClient.sendRawTransaction(signedTx,txOpt)
           TX_HASH = tx
           console.log('Transaction hash received:', TX_HASH)
-        } catch (error) {
-          console.error('Transaction failed:', error)
+        } catch {
+          throw new Error('Failed to submit the private-policy test transaction')
         }
       }, 100000) // Extends the default timeout as this test involves network calls
     })

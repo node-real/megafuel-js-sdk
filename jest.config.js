@@ -20,5 +20,5 @@ module.exports = {
       },
     ],
   },
-  setupFilesAfterEnv: ['<rootDir>/tests/env.ts', '<rootDir>/tests/utils.ts']
+  testMatch: ['**/*.unit.spec.ts']
 };

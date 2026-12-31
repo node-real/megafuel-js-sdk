@@ -3,23 +3,25 @@ on:
   pull_request:
     branches:
       - main
-jobs:
+permissions:
+  contents: read
 
+jobs:
   run-tests:
     runs-on: ubuntu-latest
 
-    env:
-      ACCOUNT_ADDRESS: ${{ secrets.ACCOUNT_ADDRESS }}
-      ACCOUNT_PRIVATEKEY: ${{ secrets.ACCOUNT_PRIVATEKEY }}
-      OPEN_PLATFORM_PRIVATE_KEY: ${{ secrets.OPEN_PLATFORM_PRIVATE_KEY }}
-      PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
-
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/ci-setup
 
       - name: Run Test
-        run: npm run test
+        run: npm test -- --runInBand
+
+      - name: Check build and package
+        run: |
+          npm run build
+          git diff --exit-code -- dist
+          npm run test:package

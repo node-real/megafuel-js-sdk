@@ -83,3 +83,9 @@ try {
 
 More examples can be found in the [examples](https://github.com/node-real/megafuel-client-example).
 
+
+## Tests
+
+`npm test` runs the offline suite. The optional `npm run test:integration` suite uses BSC Testnet and can modify the test policy and send transactions. Provide `OPEN_PLATFORM_PRIVATE_KEY` and `PRIVATE_KEY` through the environment or an ignored `tests/.env` file, and use a dedicated test policy and wallet.
+
+Run `npm run build` and `npm run test:package` to check the npm package contents.
