@@ -1,4 +1,5 @@
-import { ethers, FetchRequest, JsonRpcApiProviderOptions, Networkish } from 'ethers';
+import { FetchRequest, JsonRpcApiProviderOptions, Networkish } from 'ethers';
+import { SafeJsonRpcProvider } from './rpc-provider';
 import type { AddressLike } from 'ethers/src.ts/address';
 import type { BigNumberish } from 'ethers/src.ts/utils';
 export declare enum WhitelistType {
@@ -35,7 +36,7 @@ export type PolicySpendData = {
     UpdateAt: bigint;
     ChainID: number;
 };
-export declare class SponsorClient extends ethers.JsonRpcProvider {
+export declare class SponsorClient extends SafeJsonRpcProvider {
     constructor(url?: string | FetchRequest, network?: Networkish, options?: JsonRpcApiProviderOptions);
     addToWhitelist(params: WhitelistArgs): Promise<boolean>;
     removeFromWhitelist(params: WhitelistArgs): Promise<boolean>;

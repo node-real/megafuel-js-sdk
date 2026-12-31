@@ -1,4 +1,5 @@
-import {ethers, FetchRequest, JsonRpcApiProviderOptions, Networkish, TransactionRequest} from 'ethers'
+import {FetchRequest, JsonRpcApiProviderOptions, Networkish, TransactionRequest} from 'ethers'
+import {SafeJsonRpcProvider} from './rpc-provider'
 import type {AddressLike} from 'ethers/src.ts/address'
 import type {BigNumberish} from 'ethers/src.ts/utils'
 
@@ -52,7 +53,7 @@ export type Bundle = {
   readonly ChainID: number
 }
 
-export class PaymasterClient extends ethers.JsonRpcProvider {
+export class PaymasterClient extends SafeJsonRpcProvider {
   private privatePolicyUUID?: string
 
   private constructor(
@@ -93,7 +94,7 @@ export class PaymasterClient extends ethers.JsonRpcProvider {
     if (policyUUID) {
       const newConnection = this._getConnection()
       newConnection.setHeader("X-MegaFuel-Policy-Uuid", policyUUID)
-      const provider = new ethers.JsonRpcProvider(
+      const provider = new SafeJsonRpcProvider(
         newConnection,
         (this as any)._network,
         {
@@ -119,7 +120,7 @@ export class PaymasterClient extends ethers.JsonRpcProvider {
         newConnection.setHeader("X-MegaFuel-Policy-Uuid", policyUUID)
       }
       
-      const provider = new ethers.JsonRpcProvider(
+      const provider = new SafeJsonRpcProvider(
         newConnection,
         (this as any)._network,
         {

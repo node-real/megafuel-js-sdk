@@ -1,4 +1,5 @@
-import { ethers, FetchRequest, JsonRpcApiProviderOptions, Networkish, TransactionRequest } from 'ethers';
+import { FetchRequest, JsonRpcApiProviderOptions, Networkish, TransactionRequest } from 'ethers';
+import { SafeJsonRpcProvider } from './rpc-provider';
 import type { AddressLike } from 'ethers/src.ts/address';
 import type { BigNumberish } from 'ethers/src.ts/utils';
 export type IsSponsorableResponse = {
@@ -51,7 +52,7 @@ export type Bundle = {
     readonly ConfirmedDate: bigint;
     readonly ChainID: number;
 };
-export declare class PaymasterClient extends ethers.JsonRpcProvider {
+export declare class PaymasterClient extends SafeJsonRpcProvider {
     private privatePolicyUUID?;
     private constructor();
     static new(url?: string | FetchRequest, network?: Networkish, options?: JsonRpcApiProviderOptions): PaymasterClient;

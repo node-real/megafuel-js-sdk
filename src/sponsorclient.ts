@@ -1,4 +1,5 @@
-import {ethers, FetchRequest, JsonRpcApiProviderOptions, Networkish} from 'ethers'
+import {FetchRequest, JsonRpcApiProviderOptions, Networkish} from 'ethers'
+import {SafeJsonRpcProvider} from './rpc-provider'
 import type {AddressLike} from 'ethers/src.ts/address'
 import type {BigNumberish} from 'ethers/src.ts/utils'
 
@@ -42,7 +43,7 @@ export type PolicySpendData = {
   ChainID: number
 }
 
-export class SponsorClient extends ethers.JsonRpcProvider {
+export class SponsorClient extends SafeJsonRpcProvider {
   constructor(url?: string | FetchRequest, network?: Networkish, options?: JsonRpcApiProviderOptions) {
     super(url, network, {batchMaxCount: 1})
   }
